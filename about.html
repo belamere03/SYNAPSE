@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Us — Synapse</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --ink: #0d1f2d;
+  --teal: #0e9e8e;
+  --teal-light: #13c2af;
+  --teal-dim: #0b7a6e;
+  --cream: #f5f2ec;
+  --white: #ffffff;
+  --mid: #e8e4dd;
+  --muted: #6b7b87;
+  --accent: #e8f7f5;
+  --dark: #07141d;
+}
+html { scroll-behavior: smooth; }
+body { font-family: 'DM Sans', sans-serif; color: var(--ink); background: var(--white); overflow-x: hidden; }
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 18px 48px;
+  background: rgba(255,255,255,0.95);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(14,158,142,0.12);
+  box-shadow: 0 2px 20px rgba(14,158,142,0.06);
+}
+.logo { display: flex; align-items: center; gap: 10px; font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1rem; letter-spacing: -0.01em; color: var(--ink); text-decoration: none; }
+.logo-icon { width: 36px; height: 36px; background: var(--teal); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 1rem; color: white; font-weight: 800; }
+.logo-sub { font-size: 0.65rem; font-weight: 400; color: var(--muted); letter-spacing: 0.04em; display: block; }
+.nav-links { display: flex; align-items: center; gap: 32px; list-style: none; }
+.nav-links a { font-size: 0.875rem; color: var(--muted); text-decoration: none; transition: color 0.2s; }
+.nav-links a:hover, .nav-links a.active { color: var(--teal); }
+.btn-nav { background: var(--teal); color: white; border: none; border-radius: 6px; padding: 9px 22px; font-family: 'DM Sans', sans-serif; font-size: 0.875rem; font-weight: 500; cursor: pointer; transition: background 0.2s; text-decoration: none; }
+.btn-nav:hover { background: var(--teal-dim); }
+
+/* PAGE HERO */
+.page-hero {
+  background: var(--dark);
+  min-height: 480px;
+  position: relative; overflow: hidden;
+  display: flex; align-items: stretch;
+}
+/* left text column */
+.page-hero-inner {
+  max-width: 1200px; width: 100%; margin: 0 auto;
+  display: grid; grid-template-columns: 1fr 1fr;
+  align-items: center;
+  position: relative; z-index: 2;
+  padding: 140px 48px 80px;
+  gap: 0;
+}
+/* right image column — absolutely fills the right half with diagonal clip */
+.page-hero-img {
+  position: absolute;
+  top: 0; right: 0;
+  width: 50%; height: 100%;
+  z-index: 1;
+  clip-path: polygon(8% 0%, 100% 0%, 100% 100%, 0% 100%);
+}
+.page-hero-img img {
+  width: 100%; height: 100%;
+  object-fit: cover; display: block;
+  filter: brightness(0.82);
+}
+.page-hero-img::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(to right, var(--dark) 0%, transparent 30%);
+}
+/* subtle ambient glow on left */
+.page-hero::before {
+  content: ''; position: absolute; inset: 0; z-index: 1;
+  background: radial-gradient(ellipse 55% 70% at 25% 50%, rgba(14,158,142,0.07) 0%, transparent 70%);
+  pointer-events: none;
+}
+/* text content sits in left column */
+.page-hero-content { grid-column: 1; }
+
+.breadcrumb { display: flex; align-items: center; gap: 8px; font-size: 0.72rem; color: rgba(255,255,255,0.3); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 24px; }
+.breadcrumb a { color: var(--teal); text-decoration: none; }
+.page-hero h1 { font-family: 'Syne', sans-serif; font-size: clamp(2.2rem, 5vw, 3.8rem); font-weight: 800; color: white; line-height: 1.06; letter-spacing: -0.03em; max-width: 580px; margin-bottom: 20px; }
+.page-hero h1 span { color: var(--teal-light); }
+.page-hero-sub { font-size: 0.95rem; font-weight: 300; color: rgba(255,255,255,0.48); line-height: 1.75; max-width: 460px; }
+.page-hero-pills { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 32px; }
+.pill { border: 1px solid rgba(14,158,142,0.3); border-radius: 100px; padding: 5px 14px; font-size: 0.7rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--teal-light); font-weight: 600; background: rgba(14,158,142,0.07); }
+
+/* SECTION UTILS */
+.section-label { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--teal); margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+.section-label::before { content: ''; width: 20px; height: 2px; background: var(--teal); }
+.section-title { font-family: 'Syne', sans-serif; font-size: clamp(1.6rem, 3vw, 2.4rem); font-weight: 800; color: var(--ink); line-height: 1.1; letter-spacing: -0.025em; margin-bottom: 16px; }
+.section-title span { color: var(--teal); }
+.section-body { font-size: 0.92rem; color: var(--muted); line-height: 1.78; max-width: 600px; }
+.btn-primary { background: var(--teal); color: white; border: none; border-radius: 4px; padding: 12px 28px; font-family: 'DM Sans', sans-serif; font-size: 0.88rem; font-weight: 500; cursor: pointer; text-decoration: none; display: inline-block; transition: all 0.22s; white-space: nowrap; }
+.btn-primary:hover { background: var(--teal-light); transform: translateY(-2px); box-shadow: 0 8px 28px rgba(14,158,142,0.4); }
+
+/* ABOUT STORY */
+.about-story { background: var(--cream); padding: 80px 48px; }
+.about-story-inner { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; }
+.story-img-wrap { position: relative; }
+.story-img-frame { width: 100%; aspect-ratio: 4/3; border-radius: 6px; overflow: hidden; background: var(--dark); }
+.story-img-frame img { width: 100%; height: 100%; object-fit: cover; display: block; filter: saturate(0.85); }
+.story-badge { position: absolute; bottom: -20px; right: -20px; background: var(--teal); border-radius: 6px; padding: 16px 22px; color: white; text-align: center; box-shadow: 0 12px 40px rgba(14,158,142,0.35); }
+.story-badge strong { font-family: 'Syne', sans-serif; font-size: 2rem; font-weight: 800; display: block; line-height: 1; }
+.story-badge span { font-size: 0.68rem; opacity: 0.85; letter-spacing: 0.04em; }
+.story-text p { font-size: 0.93rem; color: var(--muted); line-height: 1.8; margin-bottom: 16px; }
+.pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 28px; }
+.pillar { background: white; border: 1px solid var(--mid); border-radius: 6px; padding: 16px; }
+.pillar-icon { font-size: 1.2rem; margin-bottom: 8px; }
+.pillar h4 { font-family: 'Syne', sans-serif; font-size: 0.8rem; font-weight: 700; color: var(--ink); margin-bottom: 4px; }
+.pillar p { font-size: 0.72rem; color: var(--muted); line-height: 1.5; }
+
+/* STATS BANNER */
+.stats-banner { background: var(--dark); padding: 52px 48px; }
+.stats-inner { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); }
+.stat-block { padding: 28px 24px; text-align: center; border-right: 1px solid rgba(255,255,255,0.06); }
+.stat-block:last-child { border-right: none; }
+.stat-num { font-family: 'Syne', sans-serif; font-size: 2.8rem; font-weight: 800; color: white; letter-spacing: -0.04em; line-height: 1; }
+.stat-num span { color: var(--teal-light); }
+.stat-lbl { font-size: 0.72rem; color: rgba(255,255,255,0.38); margin-top: 6px; letter-spacing: 0.04em; text-transform: uppercase; }
+
+/* ALUMNI */
+.alumni-section { padding: 80px 48px; }
+.alumni-section-inner { max-width: 1100px; margin: 0 auto; }
+.alumni-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 48px; }
+.alumni-card { border: 1px solid var(--mid); border-radius: 14px; overflow: hidden; transition: transform 0.25s, box-shadow 0.25s; background: white; display: flex; flex-direction: column; }
+.alumni-card:hover { transform: translateY(-5px); box-shadow: 0 20px 52px rgba(14,158,142,0.13); }
+.alumni-card-img { position: relative; aspect-ratio: 4/3; overflow: hidden; flex-shrink: 0; }
+.alumni-card-img img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; transition: transform 0.45s ease; }
+.alumni-card:hover .alumni-card-img img { transform: scale(1.04); }
+.alumni-card-img .alumni-tag { position: absolute; top: 12px; left: 12px; }
+.alumni-card-hd { background: linear-gradient(135deg, var(--dark), #0f2d3e); padding: 22px; display: flex; align-items: center; gap: 14px; }
+.alumni-avatar { width: 50px; height: 50px; border-radius: 50%; background: rgba(14,158,142,0.2); border: 2px solid rgba(14,158,142,0.35); display: flex; align-items: center; justify-content: center; font-size: 1.3rem; flex-shrink: 0; }
+.alumni-name { font-family: 'Syne', sans-serif; font-size: 0.95rem; font-weight: 700; color: var(--ink); margin-bottom: 2px; }
+.alumni-batch { font-size: 0.68rem; color: var(--teal); letter-spacing: 0.04em; font-weight: 600; margin-bottom: 2px; }
+.alumni-role { font-size: 0.72rem; color: var(--muted); }
+.alumni-card-bd { padding: 20px 22px 24px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+.alumni-quote { font-size: 0.81rem; color: var(--muted); line-height: 1.72; font-style: italic; border-left: 2px solid var(--teal); padding-left: 12px; margin-top: 10px; }
+.alumni-tag { display: inline-block; background: rgba(14,158,142,0.12); color: var(--teal-dim); font-size: 0.63rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 4px 12px; border-radius: 100px; }
+
+/* BLOGS */
+.blogs-section { background: var(--cream); padding: 80px 48px; }
+.blogs-inner { max-width: 1100px; margin: 0 auto; }
+.blogs-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 48px; }
+.blog-card { background: white; border-radius: 14px; overflow: hidden; border: 1px solid var(--mid); display: flex; flex-direction: column; transition: box-shadow 0.25s, transform 0.25s; text-decoration: none; color: inherit; }
+.blog-card:hover { box-shadow: 0 20px 52px rgba(14,158,142,0.13); transform: translateY(-5px); }
+.blog-thumb { position: relative; aspect-ratio: 16/10; overflow: hidden; flex-shrink: 0; }
+.blog-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.45s ease; }
+.blog-card:hover .blog-thumb img { transform: scale(1.05); }
+.blog-thumb .blog-tag { position: absolute; top: 12px; left: 12px; }
+.blog-body { padding: 18px 18px 20px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+.blog-tag { font-size: 0.62rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--teal); background: rgba(14,158,142,0.1); padding: 3px 10px; border-radius: 100px; display: inline-block; }
+.blog-title { font-family: 'Syne', sans-serif; font-size: 0.84rem; font-weight: 700; color: var(--ink); line-height: 1.4; margin-top: 4px; flex: 1; }
+.blog-meta { font-size: 0.67rem; color: var(--muted); margin-top: 8px; padding-top: 10px; border-top: 1px solid var(--mid); }
+.blog-meta span { opacity: 0.4; margin: 0 3px; }
+
+/* CAREERS */
+.careers-section { padding: 80px 48px; }
+.careers-inner { max-width: 1100px; margin: 0 auto; }
+.jobs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 48px; }
+.job-card { border: 1px solid var(--mid); border-radius: 8px; padding: 24px 26px; background: white; display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; transition: border-color 0.2s, box-shadow 0.2s; }
+.job-card:hover { border-color: var(--teal); box-shadow: 0 8px 32px rgba(14,158,142,0.08); }
+.job-dept { font-size: 0.62rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--teal); margin-bottom: 6px; }
+.job-title { font-family: 'Syne', sans-serif; font-size: 0.97rem; font-weight: 700; color: var(--ink); margin-bottom: 10px; }
+.job-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+.job-tag-badge { font-size: 0.63rem; background: var(--cream); border: 1px solid var(--mid); border-radius: 4px; padding: 3px 8px; color: var(--muted); }
+.btn-apply { background: transparent; border: 1.5px solid rgba(14,158,142,0.35); color: var(--teal); border-radius: 6px; padding: 8px 18px; font-family: 'DM Sans', sans-serif; font-size: 0.78rem; font-weight: 600; cursor: pointer; white-space: nowrap; transition: all 0.2s; text-decoration: none; display: inline-block; flex-shrink: 0; }
+.btn-apply:hover { background: var(--teal); color: white; border-color: var(--teal); }
+
+/* ADMISSIONS */
+.admissions-section { background: var(--dark); padding: 80px 48px; }
+.admissions-inner { max-width: 1100px; margin: 0 auto; }
+.admissions-inner .section-title { color: white; }
+.admissions-inner .section-body { color: rgba(255,255,255,0.42); }
+.process-steps { display: grid; grid-template-columns: repeat(4, 1fr); margin: 48px 0 0; border: 1px solid rgba(255,255,255,0.07); border-radius: 10px; overflow: hidden; }
+.process-step { padding: 28px 22px; background: rgba(255,255,255,0.02); border-right: 1px solid rgba(255,255,255,0.06); }
+.process-step:last-child { border-right: none; }
+.step-num { font-family: 'Syne', sans-serif; font-size: 2.4rem; font-weight: 800; color: rgba(14,158,142,0.14); line-height: 1; margin-bottom: 12px; }
+.step-icon { font-size: 1.4rem; margin-bottom: 10px; }
+.step-title { font-family: 'Syne', sans-serif; font-size: 0.88rem; font-weight: 700; color: white; margin-bottom: 6px; }
+.step-desc { font-size: 0.73rem; color: rgba(255,255,255,0.36); line-height: 1.6; }
+.admissions-cta { margin-top: 40px; background: rgba(14,158,142,0.08); border: 1px solid rgba(14,158,142,0.2); border-radius: 10px; padding: 32px 36px; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+.admissions-cta h3 { font-family: 'Syne', sans-serif; font-size: 1.2rem; font-weight: 700; color: white; margin-bottom: 4px; }
+.admissions-cta p { font-size: 0.8rem; color: rgba(255,255,255,0.38); }
+
+/* BACK STRIP */
+.back-strip { padding: 22px 48px; background: var(--ink); display: flex; align-items: center; justify-content: space-between; }
+.back-strip a { color: rgba(255,255,255,0.38); font-size: 0.8rem; text-decoration: none; display: flex; align-items: center; gap: 6px; transition: color 0.2s; }
+.back-strip a:hover { color: var(--teal); }
+.back-strip-copy { font-size: 0.7rem; color: rgba(255,255,255,0.18); }
+
+/* REVEAL */
+.reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.6s ease, transform 0.6s ease; }
+.reveal.visible { opacity: 1; transform: none; }
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+
+.pillar-icon i { font-size: 1.1rem; color: var(--teal); }
+.alumni-avatar i { font-size: 1.3rem; color: var(--teal-light); }
+.step-icon i { font-size: 1.3rem; color: var(--teal-light); }
+
+@media (max-width: 900px) {
+  nav { padding: 14px 20px; }
+  .nav-links { display: none; }
+  .page-hero { min-height: unset; }
+  .page-hero-inner { grid-template-columns: 1fr; padding: 110px 24px 56px; }
+  .page-hero-img { display: none; }
+  .page-hero::before { background: radial-gradient(ellipse 80% 60% at 50% 50%, rgba(14,158,142,0.09) 0%, transparent 70%); }
+  .about-story { padding: 60px 24px; }
+  .about-story-inner { grid-template-columns: 1fr; gap: 52px; }
+  .story-badge { bottom: -14px; right: 14px; }
+  .stats-banner { padding: 36px 24px; }
+  .stats-inner { grid-template-columns: repeat(2, 1fr); }
+  .stat-block { border-bottom: 1px solid rgba(255,255,255,0.06); }
+  .alumni-section, .careers-section { padding: 60px 24px; }
+  .alumni-grid { grid-template-columns: 1fr; }
+  .blogs-section { padding: 60px 24px; }
+  .blogs-grid { grid-template-columns: 1fr 1fr; }
+  .jobs-grid { grid-template-columns: 1fr; }
+  .admissions-section { padding: 60px 24px; }
+  .process-steps { grid-template-columns: repeat(2, 1fr); }
+  .process-step { border-bottom: 1px solid rgba(255,255,255,0.06); }
+  .back-strip { padding: 18px 24px; }
+  .pillars { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBARRRR -->
+<nav>
+  <a href="index.html" class="logo">
+    <div class="logo-icon" style="overflow:hidden;"><img src="ChatGPT_Image_Apr_20__2026__07_37_08_PM.png" alt="Logo" style="width:26px;height:26px;object-fit:contain;display:block;"></div>
+    <div>SYNAPSE<span class="logo-sub">Where Learning Meets the Future</span></div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="#about-story" class="active">About</a></li>
+    <li><a href="#alumni">Alumni</a></li>
+    <li><a href="#careers">Careers</a></li>
+    <li><a href="#admissions">Admissions</a></li>
+  </ul>
+  <a href="#admissions" class="btn-nav">Apply Now</a>
+</nav>
+
+<!-- HERO -->
+<div class="page-hero">
+  <!-- RIGHTCLIP -->
+  <div class="page-hero-img">
+    <img src="https://images.unsplash.com/photo-1562774053-701939374585?w=1200&q=85&auto=format&fit=crop" alt="Smart School Campus" />
+  </div>
+
+  <div class="page-hero-inner">
+    <div class="page-hero-content">
+      <div class="breadcrumb reveal">
+        <a href="index.html">Home</a> <span>›</span> About Us
+      </div>
+      <h1 class="reveal reveal-delay-1">More Than a School —<br><span>A Movement.</span></h1>
+      <p class="page-hero-sub reveal reveal-delay-2">Since our founding, Synapse has been redefining what education can look like — blending technology, humanity, and bold ambition into one extraordinary learning community.</p>
+      <div class="page-hero-pills reveal reveal-delay-3">
+        <span class="pill">Est. 2025</span>
+        <span class="pill">2500+ Students</span>
+        <span class="pill">120 Countries</span>
+        <span class="pill">Robotics &amp; VR Campus</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- OUR STORY SOB.... RLLY SAD -->
+<div id="about-story" class="about-story">
+  <div class="about-story-inner">
+    <div class="story-img-wrap reveal">
+      <div class="story-img-frame">
+        <img src="https://media.istockphoto.com/id/1468140092/photo/happy-elementary-students-raising-their-hands-on-a-class-at-school.jpg?s=612x612&w=0&k=20&c=BrkqxwR_nW4WzbDCAmpQEyF-QYvML9EktH4hhCj-76U=" alt="Our School Campus" onerror="this.style.background='#0e3040'" />
+      </div>
+      <div class="story-badge">
+        <strong>15+</strong>
+        <span>Years of Innovation</span>
+      </div>
+    </div>
+    <div class="story-text">
+      <p class="section-label reveal">Our Story</p>
+      <h2 class="section-title reveal reveal-delay-1">Built for a World<br><span>That Doesn't Exist Yet</span></h2>
+      <p class="reveal reveal-delay-2">Synapse was founded on a radical belief: that education must stop preparing students for the past and start equipping them for an unknowable future. We integrate robotics, VR, design thinking and emerging technology into everyday learning — not as add-ons, but as the language of the school.</p>
+      <p class="reveal reveal-delay-3">Our 40-acre campus houses robotics arenas, bio-design studios, immersive VR theatres, music conservatories, and maker spaces. We work in partnership with leading universities and technology companies to give students access to real mentors, live industry projects, and global networks from Year One.</p>
+      <p class="reveal reveal-delay-3">Failure is celebrated here. Curiosity is the curriculum. And every student leaves knowing not just what to think — but how.</p>
+      <div class="pillars reveal reveal-delay-4">
+        <div class="pillar">
+          <div class="pillar-icon"><i class="fa-solid fa-screwdriver-wrench"></i></div>
+          <h4>Technology &amp; Robotics</h4>
+          <p>Hands-on labs where students build, break and learn from real hardware.</p>
+        </div>
+        <div class="pillar">
+          <div class="pillar-icon"><i class="fa-solid fa-earth-americas"></i></div>
+          <h4>Global Mindset</h4>
+          <p>School partnerships across 120+ countries.</p>
+        </div>
+        <div class="pillar">
+          <div class="pillar-icon"><i class="fa-solid fa-lightbulb"></i></div>
+          <h4>Project-Based</h4>
+          <p>Real problems, real solutions, real impact.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- STATSagain -->
+<div class="stats-banner">
+  <div class="stats-inner">
+    <div class="stat-block reveal">
+      <div class="stat-num">2500<span>+</span></div>
+      <div class="stat-lbl">Current Students</div>
+    </div>
+    <div class="stat-block reveal reveal-delay-1">
+      <div class="stat-num">120<span>+</span></div>
+      <div class="stat-lbl">Smart Classrooms</div>
+    </div>
+    <div class="stat-block reveal reveal-delay-2">
+      <div class="stat-num">200<span>+</span></div>
+      <div class="stat-lbl">Expert Educators</div>
+    </div>
+    <div class="stat-block reveal reveal-delay-3">
+      <div class="stat-num">98<span>%</span></div>
+      <div class="stat-lbl">University Placement</div>
+    </div>
+  </div>
+</div>
+
+<!-- ALUMNI -->
+<section id="alumni" class="alumni-section">
+  <div class="alumni-section-inner">
+    <p class="section-label reveal">Our People</p>
+    <h2 class="section-title reveal reveal-delay-1">Alumni Who Are<br><span>Changing the World</span></h2>
+    <p class="section-body reveal reveal-delay-2">Our graduates lead at the world's most innovative organisations, found startups, pioneer research, and drive social change across the globe.</p>
+    <div class="alumni-grid">
+      <div class="alumni-card reveal">
+        <div class="alumni-card-img">
+          <img src="https://thumbs.dreamstime.com/b/professional-female-doctor-white-lab-coat-stethoscope-smiles-confidently-arms-crossed-portrait-conveys-medical-435385443.jpg" alt="Priya Nair" />
+          <span class="alumni-tag">Technology</span>
+        </div>
+        <div class="alumni-card-bd">
+          <div class="alumni-name">Priya Nair</div>
+          <div class="alumni-batch">Batch of 2035</div>
+          <div class="alumni-role">AI Research Lead, DeepMind</div>
+          <p class="alumni-quote">"Synapse didn't just teach me to code — it taught me to think. The AI labs here gave me a three-year head start on my peers at university."</p>
+        </div>
+      </div>
+      <div class="alumni-card reveal reveal-delay-1">
+        <div class="alumni-card-img">
+          <img src="https://thumbs.dreamstime.com/b/successful-business-leader-portrait-confident-young-s-businessman-headshot-successful-business-leader-portrait-confident-young-s-220034680.jpg" alt="Arjun Mehta" />
+          <span class="alumni-tag">Entrepreneurship</span>
+        </div>
+        <div class="alumni-card-bd">
+          <div class="alumni-name">Arjun Mehta</div>
+          <div class="alumni-batch">Batch of 2033</div>
+          <div class="alumni-role">Founder &amp; CEO, GreenGrid</div>
+          <p class="alumni-quote">"I launched my first startup before I finished school. The entrepreneurship programme here is genuinely world-class — mentors, funding, and real autonomy."</p>
+        </div>
+      </div>
+      <div class="alumni-card reveal reveal-delay-2">
+        <div class="alumni-card-img">
+          <img src="https://www.enterpriseitworld.com/wp-content/uploads/2021/09/news.jpg" alt="Zara Khan" />
+          <span class="alumni-tag">Design &amp; Arts</span>
+        </div>
+        <div class="alumni-card-bd">
+          <div class="alumni-name">Zara Khan</div>
+          <div class="alumni-batch">Batch of 2036</div>
+          <div class="alumni-role">Creative Director, Adobe</div>
+          <p class="alumni-quote">"The design labs pushed me to combine art with technology in ways I never imagined. That intersection is exactly what I do at Adobe every day."</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- blogd -->
+<div id="blogs" class="blogs-section">
+  <div class="blogs-inner">
+    <p class="section-label reveal">From the Community</p>
+    <h2 class="section-title reveal reveal-delay-1">Student <span>Blogs</span></h2>
+    <p class="section-body reveal reveal-delay-2">Perspectives, stories, and hard-won lessons from our students — straight from the front lines of innovation.</p>
+    <div class="blogs-grid">
+      <a href="#" class="blog-card reveal">
+        <div class="blog-thumb">
+          <img src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=600&q=80&auto=format&fit=crop" alt="Robotics Lab" />
+          <span class="blog-tag">AI &amp; Technology</span>
+        </div>
+        <div class="blog-body">
+          <div class="blog-title">How My School Robotics Lab Led to My First Patent</div>
+          <div class="blog-meta">Priya Nair <span>·</span> March 2040 <span>·</span> 5 min read</div>
+        </div>
+      </a>
+      <a href="#" class="blog-card reveal reveal-delay-1">
+        <div class="blog-thumb">
+          <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=600&q=80&auto=format&fit=crop" alt="Startup" />
+          <span class="blog-tag">Entrepreneurship</span>
+        </div>
+        <div class="blog-body">
+          <div class="blog-title">Zero to Series A: Lessons from Building a Climate Tech Startup at 22</div>
+          <div class="blog-meta">Arjun Mehta <span>·</span> Feb 2040 <span>·</span> 8 min read</div>
+        </div>
+      </a>
+      <a href="#" class="blog-card reveal reveal-delay-2">
+        <div class="blog-thumb">
+          <img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?w=600&q=80&auto=format&fit=crop" alt="Creative Design" />
+          <span class="blog-tag">Creative Careers</span>
+        </div>
+        <div class="blog-body">
+          <div class="blog-title">Why Studying Art at a Tech School Was the Best Decision I Ever Made</div>
+          <div class="blog-meta">Zara Khan <span>·</span> Jan 2040 <span>·</span> 6 min read</div>
+        </div>
+      </a>
+      <a href="#" class="blog-card reveal reveal-delay-3">
+        <div class="blog-thumb">
+          <img src="https://images.unsplash.com/photo-1576086213369-97a306d36557?w=600&q=80&auto=format&fit=crop" alt="Science Research" />
+          <span class="blog-tag">Science &amp; Research</span>
+        </div>
+        <div class="blog-body">
+          <div class="blog-title">From Grade 9 Bio Lab to WHO Research Fellow — My Journey</div>
+          <div class="blog-meta">Ravi Sinha <span>·</span> Dec 2039 <span>·</span> 7 min read</div>
+        </div>
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- 2 CRORE LPA  .... WAIT CRORE LPA? BRUHHHH -->
+<section id="careers" class="careers-section">
+  <div class="careers-inner">
+    <p class="section-label reveal">Work With Us</p>
+    <h2 class="section-title reveal reveal-delay-1">Join Our <span>Team</span></h2>
+    <p class="section-body reveal reveal-delay-2">We're always looking for brilliant, passionate educators, technologists, and creators who believe in the power of transformative education. Shape the next generation alongside us.</p>
+    <div class="jobs-grid">
+      <div class="job-card reveal">
+        <div>
+          <div class="job-dept">Faculty</div>
+          <div class="job-title">Senior AI & Machine Learning Educator</div>
+          <div class="job-tags">
+            <span class="job-tag-badge">Full-time</span>
+            <span class="job-tag-badge">On-campus</span>
+            <span class="job-tag-badge">Grades 9–12</span>
+          </div>
+        </div>
+        <a href="#" class="btn-apply">Apply</a>
+      </div>
+      <div class="job-card reveal reveal-delay-1">
+        <div>
+          <div class="job-dept">Technology</div>
+          <div class="job-title">EdTech Product Designer (UX/UI)</div>
+          <div class="job-tags">
+            <span class="job-tag-badge">Full-time</span>
+            <span class="job-tag-badge">Hybrid</span>
+            <span class="job-tag-badge">2+ yrs exp</span>
+          </div>
+        </div>
+        <a href="#" class="btn-apply">Apply</a>
+      </div>
+      <div class="job-card reveal reveal-delay-2">
+        <div>
+          <div class="job-dept">Research</div>
+          <div class="job-title">Curriculum Innovation Specialist</div>
+          <div class="job-tags">
+            <span class="job-tag-badge">Contract</span>
+            <span class="job-tag-badge">Remote</span>
+            <span class="job-tag-badge">Ed background req.</span>
+          </div>
+        </div>
+        <a href="#" class="btn-apply">Apply</a>
+      </div>
+      <div class="job-card reveal reveal-delay-3">
+        <div>
+          <div class="job-dept">Student Support</div>
+          <div class="job-title">Wellbeing & Mental Health Lead</div>
+          <div class="job-tags">
+            <span class="job-tag-badge">Full-time</span>
+            <span class="job-tag-badge">On-campus</span>
+            <span class="job-tag-badge">Licensed req.</span>
+          </div>
+        </div>
+        <a href="#" class="btn-apply">Apply</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ADMISSIONS......... JOIN FOR 15 LAKH PER DAY ONLY -->
+<div id="admissions" class="admissions-section">
+  <div class="admissions-inner">
+    <p class="section-label reveal">Join the School</p>
+    <h2 class="section-title reveal reveal-delay-1">How to <span style="color:var(--teal-light)">Apply</span></h2>
+    <p class="section-body reveal reveal-delay-2">Our admissions process finds students who are curious, driven, and ready to push boundaries — regardless of background. We consider the whole student, not just grades.</p>
+    <div class="process-steps reveal reveal-delay-3">
+      <div class="process-step">
+        <div class="step-num">01</div>
+        <div class="step-icon"><i class="fa-solid fa-file-lines"></i></div>
+        <div class="step-title">Online Application</div>
+        <div class="step-desc">Complete our form with academic records, a personal statement, and one creative submission of your choice.</div>
+      </div>
+      <div class="process-step">
+        <div class="step-num">02</div>
+        <div class="step-icon"><i class="fa-solid fa-brain"></i></div>
+        <div class="step-title">Aptitude Assessment</div>
+        <div class="step-desc">A 90-minute adaptive test focused on problem-solving and creative thinking — not rote memorisation.</div>
+      </div>
+      <div class="process-step">
+        <div class="step-num">03</div>
+        <div class="step-icon"><i class="fa-solid fa-comments"></i></div>
+        <div class="step-title">Student Interview</div>
+        <div class="step-desc">A 30-minute conversation with two faculty. We want to understand who you are and how you think.</div>
+      </div>
+      <div class="process-step">
+        <div class="step-num">04</div>
+        <div class="step-icon"><i class="fa-solid fa-envelope-open-text"></i></div>
+        <div class="step-title">Offer & Enrolment</div>
+        <div class="step-desc">Offers sent within 2 weeks. Scholarships and financial aid available for all shortlisted students.</div>
+      </div>
+    </div>
+    <div class="admissions-cta reveal reveal-delay-4">
+      <div>
+        <h3>Applications Open for 2040–41</h3>
+        <p>Deadline: 30th June 2040 &nbsp;·&nbsp; Grades 1–12 &nbsp;·&nbsp; Limited seats available</p>
+      </div>
+      <a href="#" class="btn-primary">Start Your Application →</a>
+    </div>
+  </div>
+</div>
+
+<!-- BACK STRIP -->
+<div class="back-strip">
+  <a href="index.html">← Back to Home</a>
+  <span class="back-strip-copy">© 2040 Synapse. All rights reserved.</span>
+</div>
+
+<script>
+const reveals = document.querySelectorAll('.reveal');
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }
+  });
+}, { threshold: 0.1 });
+reveals.forEach(el => obs.observe(el));
+window.addEventListener('load', () => {
+  reveals.forEach(el => {
+    if (el.getBoundingClientRect().top < window.innerHeight) el.classList.add('visible');
+  });
+});
+</script>
+</body>
+</html>

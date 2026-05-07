@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Synapse — Where Learning Meets the Future</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="styles.css">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+<!-- loading screen-->
+<div id="loader">
+  <div class="loader-logo">
+             <div class="loader-logo-icon">
+      <img src="https://ik.imagekit.io/ky5pz0iof/Blue_and_Gold_Traditional_Education_Logo-removebg-preview.png" alt="Logo" width="22" height="22" style="display:block;object-fit:contain;" />
+    </div>
+    SYNAPSE
+  </div>
+  <div class="loader-bar-wrap">
+    <div class="loader-bar"></div>
+  </div>
+  <div class="loader-label">Initialising learning environment</div>
+</div>
+
+<!-- navbar -->
+<nav id="main-nav">
+  <a href="#" class="logo">
+    <div class="logo-icon">
+      <img src="https://ik.imagekit.io/ky5pz0iof/Blue_and_Gold_Traditional_Education_Logo-removebg-preview.png" alt="Logo" width="20" height="20" style="display:block;object-fit:contain;" />
+    </div>
+    <div>
+      <div>SYNAPSE</div>
+      <span class="logo-sub">Where Learning Meets the Future</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#" class="active">Home</a></li>
+    <li class="nav-dropdown">
+      <a href="#about" class="nav-dropdown-toggle">
+        About Us
+        <i class="fa-solid fa-chevron-down nav-chevron"></i>
+      </a>
+      <div class="nav-dropdown-menu">
+        <div class="nav-dropdown-group-label">On This Page</div>
+        <a href="#about" class="nav-dropdown-item">
+          <span class="nav-dd-icon"><i class="fa-solid fa-school"></i></span>
+          <span>
+            <strong>About Synapse</strong>
+            <span class="nav-dd-sub">Our story &amp; mission</span>
+          </span>
+        </a>
+        <div class="nav-dropdown-divider"></div>
+        <div class="nav-dropdown-group-label">Full About Page</div>
+        <a href="about.html#about-story" class="nav-dropdown-item">
+          <span class="nav-dd-icon"><i class="fa-solid fa-book-open"></i></span>
+          <span>
+            <strong>Our Story</strong>
+            <span class="nav-dd-sub">Built for a world that doesn't exist yet</span>
+          </span>
+        </a>
+        <a href="about.html#alumni" class="nav-dropdown-item">
+          <span class="nav-dd-icon"><i class="fa-solid fa-earth-asia"></i></span>
+          <span>
+            <strong>Alumni</strong>
+            <span class="nav-dd-sub">Graduates changing the world</span>
+          </span>
+        </a>
+        <a href="about.html#blogs" class="nav-dropdown-item">
+          <span class="nav-dd-icon"><i class="fa-solid fa-pen-nib"></i></span>
+          <span>
+            <strong>Blog</strong>
+            <span class="nav-dd-sub">Alumni stories &amp; insights</span>
+          </span>
+        </a>
+        <a href="about.html#admissions" class="nav-dropdown-item">
+          <span class="nav-dd-icon"><i class="fa-solid fa-clipboard-list"></i></span>
+          <span>
+            <strong>Admissions</strong>
+            <span class="nav-dd-sub">How to apply for 2040–41</span>
+          </span>
+        </a>
+        <a href="about.html#careers" class="nav-dropdown-item">
+          <span class="nav-dd-icon"><i class="fa-solid fa-briefcase"></i></span>
+          <span>
+            <strong>Careers</strong>
+            <span class="nav-dd-sub">Join our team</span>
+          </span>
+        </a>
+      </div>
+    </li>
+    <li><a href="#how">How It Works</a></li>
+    <li><a href="#features">Facilities</a></li>
+    <li><a href="#academics">Academics</a></li>
+    <li><a href="#events">News &amp; Events</a></li>
+  </ul>
+  <button class="btn-nav" onclick="openLoginModal()">Login</button>
+</nav>
+
+<!-- loginmodal-->
+<div id="login-modal" style="display:none; position:fixed; inset:0; z-index:9999; background:rgba(7,20,29,0.82); backdrop-filter:blur(10px); align-items:center; justify-content:center;" onclick="closeLoginModal(event)">
+  <div id="login-box" style="background:#fff; border-radius:12px; padding:44px 40px; width:100%; max-width:420px; position:relative; box-shadow:0 32px 80px rgba(0,0,0,0.4);">
+    <button onclick="closeLoginModal()" style="position:absolute;top:16px;right:16px;background:none;border:none;cursor:pointer;font-size:1rem;color:#6b7b87;line-height:1;"><i class="fa-solid fa-xmark"></i></button>
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:28px;">
+      <div style="width:38px;height:38px;background:#0e9e8e;border-radius:8px;display:flex;align-items:center;justify-content:center;">
+        <img src="https://ik.imagekit.io/ky5pz0iof/Blue_and_Gold_Traditional_Education_Logo-removebg-preview.png" alt="Logo" width="20" height="20" style="display:block;object-fit:contain;" />
+      </div>
+      <div>
+        <div style="font-family:'Syne',sans-serif;font-weight:800;font-size:0.9rem;color:#0d1f2d;">SYNAPSE</div>
+        <div style="font-size:0.65rem;color:#6b7b87;letter-spacing:0.04em;">Student Portal Login</div>
+      </div>
+    </div>
+
+    <div id="login-error" style="display:none;background:#fff0f0;border:1px solid #fbb;border-radius:6px;padding:10px 14px;font-size:0.8rem;color:#c0392b;margin-bottom:16px;">Incorrect username or password. Please try again.</div>
+
+    <label style="display:block;font-size:0.78rem;font-weight:600;color:#0d1f2d;margin-bottom:6px;letter-spacing:0.02em;">Username</label>
+    <input id="login-user" type="text" placeholder="e.g. aryan.kapoor" style="width:100%;border:1.5px solid #e8e4dd;border-radius:6px;padding:10px 14px;font-size:0.88rem;font-family:'DM Sans',sans-serif;outline:none;margin-bottom:16px;transition:border-color 0.2s;" onfocus="this.style.borderColor='#0e9e8e'" onblur="this.style.borderColor='#e8e4dd'" />
+
+    <label style="display:block;font-size:0.78rem;font-weight:600;color:#0d1f2d;margin-bottom:6px;letter-spacing:0.02em;">Password</label>
+    <input id="login-pass" type="password" placeholder="••••••••" style="width:100%;border:1.5px solid #e8e4dd;border-radius:6px;padding:10px 14px;font-size:0.88rem;font-family:'DM Sans',sans-serif;outline:none;margin-bottom:24px;transition:border-color 0.2s;" onfocus="this.style.borderColor='#0e9e8e'" onblur="this.style.borderColor='#e8e4dd'" onkeydown="if(event.key==='Enter')doLogin()" />
+
+    <button onclick="doLogin()" style="width:100%;background:#0e9e8e;color:white;border:none;border-radius:6px;padding:12px;font-family:'DM Sans',sans-serif;font-size:0.9rem;font-weight:600;cursor:pointer;transition:background 0.2s;" onmouseover="this.style.background='#0b7a6e'" onmouseout="this.style.background='#0e9e8e'">Sign In to Portal</button>
+
+    <p style="margin-top:16px;font-size:0.73rem;color:#6b7b87;text-align:center;">Demo: username <strong>aryan.kapoor</strong> · password <strong>student2040</strong></p>
+  </div>
+</div>
+
+<!-- I need a hero I'm holding out for a hero 'til the end   ANYONE GET THAT REFFFF. IT WAS GOATED SONG *IN MY CHILDHOOD, NOW ITS CRINGE.... LIKE BELIEVER IG -->
+<section class="hero" id="home">
+  <div class="hero-bg-photo">
+      <video autoplay muted loop playsinline>
+        <source src="https://ik.imagekit.io/ndz6r0nok/41603-430090405_medium.mp4?tr=orig" type="video/mp4">
+      </video>
+  </div>
+
+  <!-- leffside -->
+  <div class="hero-left">
+    <h1>
+      Synapse
+      <em>Where Learning<br>Meets the Future</em>
+    </h1>
+    <div class="hero-rule"></div>
+    <p class="hero-sub">Empowering the next generation through technology, creativity and innovation. Synapse School is proud to present the future of education.</p>
+    <div class="hero-btns">
+      <a href="#about" class="btn-primary">Explore Our School</a>
+      <button class="btn-ghost" onclick="startVirtualTour()">
+        <span class="play-dot">
+          <i class="fa-solid fa-play"></i>
+        </span>
+        Take Virtual Tour
+      </button>
+    </div>
+    <div class="hero-features">
+      <div class="hero-feat">
+        <i class="fa-solid fa-gear"></i>
+        Robotics &amp; Making
+      </div>
+      <div class="hero-feat">
+        <i class="fa-solid fa-people-group"></i>
+        Personalised Education
+      </div>
+      <div class="hero-feat">
+        <i class="fa-solid fa-display"></i>
+        Smart Classrooms
+      </div>
+    </div>
+  </div>
+
+  <!-- rightside -->
+</section>
+
+<!-- APTABTAPTABT *WHY DA SONG STUCK IN MY HEADDDDDDD -->
+<section id="about">
+  <div class="reveal">
+    <div class="about-carousel">
+      <div class="about-carousel-track" id="aboutTrack">
+        <div class="about-carousel-slide">
+          <img src="https://media.istockphoto.com/id/587201104/photo/school-kids-in-class-using-a-digital-tablet.jpg?s=612x612&w=0&k=20&c=8TmylBbO_YiWcTTXk5SGbF9ArIEsZKe1ejrQkbvIX7A=" alt="Smart Campus" />
+          <div class="about-carousel-caption">Our <!--rlly rlly smot capus... so gimme a couple mil-->Smart Campus</div>
+        </div>
+        <div class="about-carousel-slide">
+          <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=800&q=80&auto=format&fit=crop&crop=top" alt="Students Collaborating" />
+          <div class="about-carousel-caption">Collaborative Learning</div>
+        </div>
+        <div class="about-carousel-slide">
+          <img src="https://images.unsplash.com/photo-1588072432836-e10032774350?w=800&q=80&auto=format&fit=crop" alt="Innovation Lab" />
+          <div class="about-carousel-caption">Innovation Labs</div>
+        </div>
+        <div class="about-carousel-slide">
+          <img src="https://media.istockphoto.com/id/2186672912/photo/discussing-project-details-during-team-collaboration.jpg?s=612x612&w=0&k=20&c=67NVQnv0Fbj9P9DH5JUgw_miaByja-zLaU8RY2kr38w=" alt="Expert Educators" />
+          <div class="about-carousel-caption">Expert Educators</div>
+        </div>
+        <div class="about-carousel-slide">
+          <img src="https://static.vecteezy.com/system/resources/thumbnails/028/264/874/small/a-group-of-graduates-throwing-graduation-caps-in-the-air-generative-ai-photo.jpg" alt="Future Ready Students" />
+          <div class="about-carousel-caption">Future-Ready Students</div>
+        </div>
+      </div>
+
+      <!-- Prev -->
+      <button class="about-carousel-btn about-carousel-prev" onclick="aboutCarousel(-1)" aria-label="Previous">
+        <i class="fa-solid fa-chevron-left"></i>
+      </button>
+      <button class="about-carousel-btn about-carousel-next" onclick="aboutCarousel(1)" aria-label="Next">
+        <i class="fa-solid fa-chevron-right"></i>
+      </button>
+
+      <!-- ...-->
+      <div class="about-carousel-dots" id="aboutDots">
+        <button class="about-dot active" onclick="aboutGoTo(0)"></button>
+        <button class="about-dot" onclick="aboutGoTo(1)"></button>
+        <button class="about-dot" onclick="aboutGoTo(2)"></button>
+        <button class="about-dot" onclick="aboutGoTo(3)"></button>
+        <button class="about-dot" onclick="aboutGoTo(4)"></button>
+      </div>
+    </div>
+  </div>
+  <div>
+    <p class="section-label reveal">About Us</p>
+    <h2 class="section-title reveal reveal-delay-1">Shaping <span>Future-Ready</span><br>Innovators</h2>
+    <p class="section-body reveal reveal-delay-2">Synapse is built on the belief that education must evolve with the times. We blend modern technologies such as robotics, immersive VR, with arts and sport into one cohesive learning experience — nurturing curious minds, creative thinkers and compassionate leaders ready to thrive in an ever-changing world.</p>
+    <a href="about.html" class="btn-primary reveal reveal-delay-3" style="margin-top:28px; display:inline-block;">Read More</a>
+    <div class="stats-grid reveal reveal-delay-4">
+      <div class="stat-cell">
+        <div class="stat-cell-num">2500+</div>
+        <div class="stat-cell-lbl">Students</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-cell-num">120+</div>
+        <div class="stat-cell-lbl">Smart Classrooms</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-cell-num">200+</div>
+        <div class="stat-cell-lbl">Expert Educators</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-cell-num">15+</div>
+        <div class="stat-cell-lbl">Innovation Labs</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- how it worksss *yall genuinely..... how do computers work.... WANNA LEARN SOOOO BAD -->
+<section id="how">
+  <div class="section-intro">
+    <p class="section-label reveal">Our Approach</p>
+    <h2 class="section-title reveal reveal-delay-1">How Smart Learning <span>Happens</span></h2>
+    <p class="section-body reveal reveal-delay-2" style="margin: 14px auto 0;">“Each student is guided through a purposeful journey — from recognizing their strengths to growing into a confident, future-ready individual.”</p>
+  </div>
+
+  <div class="steps reveal">
+    <div class="steps-line"></div>
+    <div class="step">
+      <div class="step-num">01</div>
+      <div class="step-name">Understand</div>
+      <div class="step-desc">Educators and technology work together to map each student's strengths, learning style and passions.</div>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <div class="step-name">Personalise</div>
+      <div class="step-desc">Lessons are customised to match each student's own unique pace & learning style.</div>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <div class="step-name">Engage</div>
+      <div class="step-desc">Interactive classes with AR, VR and real-world simulations. Practical applications.</div>
+    </div>
+    <div class="step">
+      <div class="step-num">04</div>
+      <div class="step-name">Practice</div>
+      <div class="step-desc">Hands-on labs, immersive simulations, and collaborative projects that transform concepts into real-world experience. </div>
+    </div>
+    <div class="step">
+      <div class="step-num">05</div>
+      <div class="step-name">Grow</div>
+      <div class="step-desc">Portfolios, competitions and real-world challenges help build confidence and mastery.</div>
+    </div>
+  </div>
+</section>
+
+<!-- Facilites *wish our school had this 🥲 -->
+<section id="features">
+  <p class="section-label reveal" style="color:var(--teal);">Facilities & Features</p>
+  <h2 class="section-title reveal reveal-delay-1">Everything a <span>Student </span> Needs</h2>
+  <p class="section-body reveal reveal-delay-2">Eight world-class facilities designed to make learning immersive, inclusive and inspiring.</p>
+
+  <div class="features-grid reveal reveal-delay-3">
+    <div class="feat-card">
+      <div class="feat-icon">
+        <i class="fa-solid fa-microchip"></i>
+      </div>
+      <div class="feat-name">Personalised Tutoring</div>
+      <div class="feat-desc">Round-the-clock support for doubt solving, guided revision and study planning — human and digital.</div>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon">
+        <i class="fa-solid fa-display"></i>
+      </div>
+      <div class="feat-name">Smart Classrooms</div>
+      <div class="feat-desc">Interactive displays, voice-enabled sessions and real-time collaboration.</div>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon">
+        <i class="fa-solid fa-gear"></i>
+      </div>
+      <div class="feat-name">Robotics &amp; Innovation Lab</div>
+      <div class="feat-desc">Build drones, programme robots, and compete nationally — our lab runs 6 days a week.</div>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon">
+        <i class="fa-solid fa-vr-cardboard"></i>
+      </div>
+      <div class="feat-name">Immersive Learning (VR/AR)</div>
+      <div class="feat-desc">Walk the streets of ancient Rome, dissect a human heart in 3D, or pilot a spacecraft — all from campus.</div>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon">
+        <i class="fa-solid fa-book-open"></i>
+      </div>
+      <div class="feat-name">Digital Library</div>
+      <div class="feat-desc">Access thousands of e-books, audiobooks, journals and research resources.</div>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon">
+        <i class="fa-solid fa-wifi"></i>
+      </div>
+      <div class="feat-name">Sustainable Campus</div>
+      <div class="feat-desc">Solar-powered buildings, rainwater harvesting, and student-led green committees that actually change things.</div>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon">
+        <i class="fa-solid fa-heart-pulse"></i>
+      </div>
+      <div class="feat-name">Health &amp; Wellness</div>
+      <div class="feat-desc">Olympic-size pool, full-court gym, certified counsellors and weekly mindfulness sessions.</div>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon">
+        <i class="fa-solid fa-earth-americas"></i>
+      </div>
+      <div class="feat-name">Global Collaboration</div>
+      <div class="feat-desc">Connect, learn and work on projects with students worldwide.</div>
+    </div>
+  </div>
+</section>
+
+<!-- beyond da classroom *& netero (anyone get it alr last joke promise -->
+<section id="beyond">
+  <div>
+    <p class="section-label reveal">More Than School</p>
+    <h2 class="section-title reveal reveal-delay-1">Learning Beyond <span>Classrooms</span></h2>
+    <p class="section-body reveal reveal-delay-2">We believe real growth happens when students step outside the textbook. Our extra-curricular ecosystem is built around the real world.</p>
+
+    <div class="beyond-cards reveal reveal-delay-3">
+      <div class="beyond-card">
+        <div class="beyond-card-icon">
+          <i class="fa-solid fa-handshake"></i>
+        </div>
+        <div class="beyond-card-name">Industry Connect</div>
+        <div class="beyond-card-desc">Live sessions with professionals and industry mentors.</div>
+      </div>
+      <div class="beyond-card">
+        <div class="beyond-card-icon">
+          <i class="fa-solid fa-lightbulb"></i>
+        </div>
+        <div class="beyond-card-name">Entrepreneurship</div>
+        <div class="beyond-card-desc">Business programs to nurture the next generation of founders.</div>
+      </div>
+      <div class="beyond-card">
+        <div class="beyond-card-icon">
+          <i class="fa-solid fa-people-group"></i>
+        </div>
+        <div class="beyond-card-name">Community Projects</div>
+        <div class="beyond-card-desc">Real-world problem solving for local communities.</div>
+      </div>
+      <div class="beyond-card">
+        <div class="beyond-card-icon">
+          <i class="fa-solid fa-layer-group"></i>
+        </div>
+        <div class="beyond-card-name">Arts &amp; Performance</div>
+        <div class="beyond-card-desc">Theatre, music, visual arts and film — because creativity is a core skill, not an elective.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="reveal reveal-delay-2">
+    <div class="quote-block">
+      <p class="quote-text">"Education is not the learning of facts, but the rather training of the mind to think."</p>
+      <p class="quote-attr">— Albert Einstein</p>
+    </div>
+  </div>
+</section>
+
+<!-- Academicsssss lolllll -->
+<section id="academics">
+  <div class="section-intro reveal">
+    <p class="section-label">Academics</p>
+    <h2 class="section-title reveal reveal-delay-1">A Curriculum Built for <span>Tomorrow</span></h2>
+    <p class="section-body reveal reveal-delay-2">We blend the rigour of CBSE with hands-on, project-driven learning — giving students board-exam confidence alongside the creative, technical and social skills no textbook alone can teach.</p>
+  </div>
+
+  <!-- TABS (ANYONE PLAYED IT????) -->
+  <div class="curriculum-tabs reveal reveal-delay-3">
+    <button class="curr-tab active" onclick="switchTab(this,'cbse')">CBSE Core</button>
+    <button class="curr-tab" onclick="switchTab(this,'ib')">IB Track</button>   <!--wut is this..... just saw it on goooooooglo-->
+    <button class="curr-tab" onclick="switchTab(this,'ai')">Tech Hybrid</button>
+    <button class="curr-tab" onclick="switchTab(this,'stem')">STEM+</button>
+  </div>
+
+  <div class="academics-grid">
+
+    <!-- LEFTbuld -->
+    <div class="curriculum-builder reveal">
+      <div class="cb-header">
+        <div class="cb-dot"></div>
+        <div class="cb-title">AI Curriculum Builder — Live</div>
+      </div>
+
+      <div class="cb-tracks" id="cbTracks">
+        <div class="cb-track">
+          <div class="cb-track-label">STEM</div>
+          <div class="cb-bar-wrap"><div class="cb-bar cb-bar-a" style="--target-w:88%"></div></div>
+          <div class="cb-pct">88%</div>
+        </div>
+        <div class="cb-track">
+          <div class="cb-track-label">Humanities</div>
+          <div class="cb-bar-wrap"><div class="cb-bar cb-bar-b" style="--target-w:72%"></div></div>
+          <div class="cb-pct">72%</div>
+        </div>
+        <div class="cb-track">
+          <div class="cb-track-label">Digital Literacy</div>
+          <div class="cb-bar-wrap"><div class="cb-bar cb-bar-c" style="--target-w:68%"></div></div>
+          <div class="cb-pct">68%</div>
+        </div>
+        <div class="cb-track">
+          <div class="cb-track-label">Arts</div>
+          <div class="cb-bar-wrap"><div class="cb-bar cb-bar-d" style="--target-w:60%"></div></div>
+          <div class="cb-pct">60%</div>
+        </div>
+        <div class="cb-track">
+          <div class="cb-track-label">Sports</div>
+          <div class="cb-bar-wrap"><div class="cb-bar cb-bar-e" style="--target-w:50%"></div></div>
+          <div class="cb-pct">50%</div>
+        </div>
+      </div>
+
+      <div class="cb-subjects" id="cbSubjects">
+        <div class="cb-subject" style="animation-delay:0.05s">Mathematics</div>
+        <div class="cb-subject" style="animation-delay:0.1s">Physics</div>
+        <div class="cb-subject" style="animation-delay:0.15s">Chemistry</div>
+        <div class="cb-subject" style="animation-delay:0.2s">Biology</div>
+        <div class="cb-subject" style="animation-delay:0.25s">Computer Science</div>
+        <div class="cb-subject" style="animation-delay:0.3s">English</div>
+        <div class="cb-subject" style="animation-delay:0.35s">History</div>
+        <div class="cb-subject" style="animation-delay:0.4s">Economics</div>
+        <div class="cb-subject" style="animation-delay:0.45s">Visual Arts</div>
+        <div class="cb-subject" style="animation-delay:0.5s">Design Thinking</div>
+        <div class="cb-subject" style="animation-delay:0.55s">Ethics & Society</div>
+        <div class="cb-subject" style="animation-delay:0.6s">Robotics</div>
+      </div>
+    </div>
+
+    <!-- RIGHTblud -->
+    <div class="academics-right reveal reveal-delay-2">
+
+      <div class="academics-pillar">
+        <div class="pillar-top">
+          <div class="pillar-icon">
+            <i class="fa-solid fa-chart-line"></i>
+          </div>
+          <div class="pillar-name">Technology-Enhanced Learning</div>
+          <div class="pillar-badge">Core</div>
+        </div>
+        <div class="pillar-desc">Board-aligned curriculum enriched with smart tools, adaptive assessments, and 1-on-1 teacher check-ins — so no student falls behind.</div>
+      </div>
+
+      <div class="academics-pillar">
+        <div class="pillar-top">
+          <div class="pillar-icon">
+            <i class="fa-solid fa-calendar-check"></i>
+          </div>
+          <div class="pillar-name">Project-Based Learning</div>
+          <div class="pillar-badge">Signature</div>
+        </div>
+        <div class="pillar-desc">Every term culminates in a real-world capstone — from building apps to solving community challenges — bridging classroom and career.</div>
+      </div>
+
+      <div class="academics-pillar">
+        <div class="pillar-top">
+          <div class="pillar-icon">
+            <i class="fa-solid fa-square-root-variable"></i>
+          </div>
+          <div class="pillar-name">STEM + Humanities Balance</div>
+          <div class="pillar-badge">Holistic</div>
+        </div>
+        <div class="pillar-desc">We refuse the false choice between sciences and arts. Every student develops analytical rigour and creative expression in equal measure.</div>
+      </div>
+
+      <div class="academics-pillar">
+        <div class="pillar-top">
+          <div class="pillar-icon">
+            <i class="fa-solid fa-microchip"></i>
+          </div>
+          <div class="pillar-name">Portfolio-Based Assessment</div>
+          <div class="pillar-badge">No Rote</div>
+        </div>
+        <div class="pillar-desc">Portfolios, presentations and practical projects replace once-a-year exams — measuring mastery, curiosity and growth, not memorisation.</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- stats ig??????? *randint was sooo good for this  -->
+  <div class="learning-model-strip reveal reveal-delay-3">
+    <div class="lm-cell">
+      <div class="lm-cell-num">40%</div>
+      <div class="lm-cell-label">Practical &amp; Project Work</div>
+    </div>
+    <div class="lm-cell">
+      <div class="lm-cell-num">35%</div>
+      <div class="lm-cell-label">Concept &amp; Theory</div>
+    </div>
+    <div class="lm-cell">
+      <div class="lm-cell-num">25%</div>
+      <div class="lm-cell-label">Independent &amp; Self-Directed Learning</div>
+    </div>
+  </div>
+</section>
+
+<!-- da teachers -->
+<section id="faculty">
+  <div class="reveal">
+    <p class="section-label">Our Educators</p>
+    <h2 class="section-title reveal reveal-delay-1">World-Class Teachers, <span>Empowered by Tech</span></h2>
+    <p class="section-body reveal reveal-delay-2">Our educators are subject experts, mentors and coaches first. They're supported by smart feedback tools and real-time progress data — so they spend less time on admin and more time on the moments that matter.</p>
+    <div class="faculty-concept reveal reveal-delay-3">
+      <div class="faculty-concept-dot"></div>
+      <div class="faculty-concept-text">Subject experts supported by smart tools — focused on mentorship, not marking</div>
+    </div>
+  </div>
+
+  <div class="faculty-grid reveal reveal-delay-2">
+
+    <div class="teacher-card">
+      <div class="teacher-photo">
+        <img src="https://images.unsplash.com/photo-1607746882042-944635dfe10e?w=400&q=80&auto=format&fit=crop&crop=face" alt="Dr. Priya Mehta" />
+        <div class="ai-badge">AI Co-Pilot</div>
+        <div class="exp-pip"><strong>14</strong>yrs exp.</div>
+      </div>
+      <div class="teacher-body">
+        <div class="teacher-name">Dr. Priya Mehta</div>
+        <div class="teacher-subject">Mathematics &amp; AI Literacy</div>
+        <div class="teacher-desc">IIT Delhi alumna. Integrates live data modelling and AI problem-solving into every calculus session.</div>
+        <div class="teacher-analytics">
+          <div class="ta-row">
+            <div class="ta-label">Engagement</div>
+            <div class="ta-bar-wrap"><div class="ta-bar" style="--tw:94%"></div></div>
+            <div class="ta-val">94%</div>
+          </div>
+          <div class="ta-row">
+            <div class="ta-label">Mastery Rate</div>
+            <div class="ta-bar-wrap"><div class="ta-bar" style="--tw:88%"></div></div>
+            <div class="ta-val">88%</div>
+          </div>
+          <div class="ta-row">
+            <div class="ta-label">Satisfaction</div>
+            <div class="ta-bar-wrap"><div class="ta-bar" style="--tw:97%"></div></div>
+            <div class="ta-val">97%</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="teacher-card">
+      <div class="teacher-photo">
+        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=400&q=80&auto=format&fit=crop&crop=face" alt="Mr. Arjun Sharma" />
+        <div class="ai-badge">AI Co-Pilot</div>
+        <div class="exp-pip"><strong>11</strong>yrs exp.</div>
+      </div>
+      <div class="teacher-body">
+        <div class="teacher-name">Mr. Arjun Sharma</div>
+        <div class="teacher-subject">Physics &amp; Robotics</div>
+        <div class="teacher-desc">Former ISRO research scientist. Brings real aerospace engineering challenges into the classroom lab.</div>
+        <div class="teacher-analytics">
+          <div class="ta-row">
+            <div class="ta-label">Engagement</div>
+            <div class="ta-bar-wrap"><div class="ta-bar" style="--tw:91%"></div></div>
+            <div class="ta-val">91%</div>
+          </div>
+          <div class="ta-row">
+            <div class="ta-label">Mastery Rate</div>
+            <div class="ta-bar-wrap"><div class="ta-bar" style="--tw:85%"></div></div>
+            <div class="ta-val">85%</div>
+          </div>
+          <div class="ta-row">
+            <div class="ta-label">Satisfaction</div>
+            <div class="ta-bar-wrap"><div class="ta-bar" style="--tw:96%"></div></div>
+            <div class="ta-val">96%</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="teacher-card">
+      <div class="teacher-photo">
+        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&q=80&auto=format&fit=crop&crop=face" alt="Ms. Kavya Nair" />
+        <div class="ai-badge">AI Co-Pilot</div>
+        <div class="exp-pip"><strong>9</strong>yrs exp.</div>
+      </div>
+      <div class="teacher-body">
+        <div class="teacher-name">Ms. Kavya Nair</div>
+        <div class="teacher-subject">English &amp; Creative Writing</div>
+        <div class="teacher-desc">Published author and NLP researcher. Uses AI writing tools to build student voice, not replace it.</div>
+        <div class="teacher-analytics">
+          <div class="ta-row">
+            <div class="ta-label">Engagement</div>
+            <div class="ta-bar-wrap"><div class="ta-bar" style="--tw:89%"></div></div>
+            <div class="ta-val">89%</div>
+          </div>
+          <div class="ta-row">
+            <div class="ta-label">Mastery Rate</div>
+            <div class="ta-bar-wrap"><div class="ta-bar" style="--tw:82%"></div></div>
+            <div class="ta-val">82%</div>
+          </div>
+          <div class="ta-row">
+            <div class="ta-label">Satisfaction</div>
+            <div class="ta-bar-wrap"><div class="ta-bar" style="--tw:98%"></div></div>
+            <div class="ta-val">98%</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="teacher-card">
+      <div class="teacher-photo">
+        <img src="https://thumbs.dreamstime.com/b/teacher-9707054.jpg" alt="Mr. Rohan Verma" />
+        <div class="ai-badge">AI Co-Pilot</div>
+        <div class="exp-pip"><strong>16</strong>yrs exp.</div>
+      </div>
+      <div class="teacher-body">
+        <div class="teacher-name">Mr. Rohan Verma</div>
+        <div class="teacher-subject">Computer Science &amp; Data</div>
+        <div class="teacher-desc">Ex-Google engineer. Teaches machine learning foundations and ethical AI to students from Grade 6 up.</div>
+        <div class="teacher-analytics">
+          <div class="ta-row">
+            <div class="ta-label">Engagement</div>
+            <div class="ta-bar-wrap"><div class="ta-bar" style="--tw:96%"></div></div>
+            <div class="ta-val">96%</div>
+          </div>
+          <div class="ta-row">
+            <div class="ta-label">Mastery Rate</div>
+            <div class="ta-bar-wrap"><div class="ta-bar" style="--tw:90%"></div></div>
+            <div class="ta-val">90%</div>
+          </div>
+          <div class="ta-row">
+            <div class="ta-label">Satisfaction</div>
+            <div class="ta-bar-wrap"><div class="ta-bar" style="--tw:99%"></div></div>
+            <div class="ta-val">99%</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- the fany graphhhh *this looks soooo god thoo.... took like SOOO LONG -->
+  <div class="coTeach-strip reveal reveal-delay-3">
+    <div class="ct-node">
+      <div class="ct-icon">
+        <i class="fa-solid fa-person-chalkboard"></i>
+      </div>
+      <div class="ct-label">Human Educator</div>
+      <div class="ct-sub">Empathy, mentorship &amp;<br>contextual guidance</div>
+    </div>
+    <div class="ct-arrow">
+      <i class="fa-solid fa-arrow-right"></i>
+      Real-time sync
+    </div>
+    <div class="ct-node">
+      <div class="ct-icon">
+        <i class="fa-solid fa-microchip"></i>
+      </div>
+      <div class="ct-label">AI Co-Pilot</div>
+      <div class="ct-sub">Live analytics, gap detection<br>&amp; lesson personalisation</div>
+    </div>
+    <div class="ct-arrow">
+      <i class="fa-solid fa-arrow-right"></i>
+      Powers outcomes
+    </div>
+    <div class="ct-node">
+      <div class="ct-icon">
+        <i class="fa-solid fa-chart-line"></i>
+      </div>
+      <div class="ct-label">Student Growth</div>
+      <div class="ct-sub">Personalised pace,<br>mastery-based progress</div>
+    </div>
+  </div>
+</section>
+
+<!-- AAJTAK NEWSS LAYE HAI AAP KEH LIYE AAJ TAK KA NEWS -->
+<section id="events">
+  <div class="section-intro reveal">
+    <p class="section-label">Latest at Smart School</p>
+    <h2 class="section-title reveal reveal-delay-1">Events, <span>News</span> &amp; Highlights</h2>
+    <p class="section-body reveal reveal-delay-2">Stay updated with our latest competitions, student achievements and hackathons — where our learners push boundaries and make us proud.</p>
+  </div>
+
+  <!-- Filter *filter cofee good -->
+  <div class="events-filter reveal reveal-delay-2">
+    <button class="ev-filter-btn active" onclick="filterEvents(this,'all')">All Updates</button>
+    <button class="ev-filter-btn" onclick="filterEvents(this,'competition')"><i class="fa-solid fa-trophy"></i> Competitions</button>
+    <button class="ev-filter-btn" onclick="filterEvents(this,'achievement')"><i class="fa-solid fa-star"></i> Achievements</button>
+    <button class="ev-filter-btn" onclick="filterEvents(this,'hackathon')"><i class="fa-solid fa-laptop-code"></i> Hackathons</button>
+    <button class="ev-filter-btn" onclick="filterEvents(this,'sports')"><i class="fa-solid fa-medal"></i> Sports</button>
+    <button class="ev-filter-btn" onclick="filterEvents(this,'debate')"><i class="fa-solid fa-microphone-lines"></i> Debate</button>
+  </div>
+
+  <div class="events-grid reveal reveal-delay-3" id="events-grid">
+
+    <!-- cardsss uno?  also another hackathon... sob-->
+    <div class="ev-card featured" data-category="hackathon">
+      <div class="ev-card-thumb">
+        <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=900&q=80&auto=format&fit=crop" alt="HackFuture 2040 Hackathon" loading="lazy" />
+        <div class="ev-card-thumb-overlay"></div>
+        <div class="ev-card-thumb-icon">
+          <i class="fa-solid fa-code"></i>
+        </div>
+        <span class="ev-tag hackathon">Hackathon</span>
+      </div>
+      <div class="ev-card-body">
+        <div class="ev-card-date">
+          <i class="fa-solid fa-calendar"></i>
+          April 18–20, 2040 · 48-Hour Sprint
+        </div>
+        <div class="ev-card-title">HackFuture 2040 — National Inter-School Hackathon</div>
+        <div class="ev-card-desc">Our teams competed in India's largest school hackathon, building AI-powered solutions for smart cities and sustainable futures. Team <strong>NeuralNest</strong> clinched 1st place in the Climate Tech track with their real-time air quality prediction model, beating 200+ schools nationwide.</div>
+        <div class="ev-card-footer">
+          <div class="ev-card-participants">
+            <i class="fa-solid fa-users"></i>
+            340 Participants · 68 Teams
+          </div>
+          <a href="#" class="ev-card-link">Read Full Story <i class="fa-solid fa-chevron-right"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <!-- WE WONNNNNNN SOF..... BRUH ATLEAST WIN NSEJS-->
+    <div class="ev-card" data-category="achievement">
+      <div class="ev-card-thumb" style="background:linear-gradient(135deg,#0d2e3f,#0e9e8e44);">
+        <img src="https://images.pexels.com/photos/29210063/pexels-photo-29210063.jpeg" alt="Science Olympiad winners" loading="lazy" />
+        <div class="ev-card-thumb-overlay"></div>
+        <div class="ev-card-thumb-icon">
+          <i class="fa-solid fa-star"></i>
+        </div>
+        <span class="ev-tag achievement">Achievement</span>
+      </div>
+      <div class="ev-card-body">
+        <div class="ev-card-date">
+          <i class="fa-solid fa-calendar"></i>
+          March 5, 2040 · National Level
+        </div>
+        <div class="ev-card-title">3 Gold Medals — National Science Olympiad 2040</div>
+        <div class="ev-card-desc">Students Riya Kapoor, Aditya Singh and Prisha Nair brought home gold in Physics, Chemistry and AI categories at this year's NSO, representing our school at the national stage.</div>
+        <div class="ev-card-footer">
+          <div class="ev-card-participants">
+            <i class="fa-solid fa-location-dot"></i>
+            National Stage · 3 Golds
+          </div>
+          <a href="#" class="ev-card-link">View Achievement <i class="fa-solid fa-chevron-right"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ROBOT MECHA  -->
+    <div class="ev-card" data-category="competition">
+      <div class="ev-card-thumb">
+        <img src="https://images.unsplash.com/photo-1551818255-e6e10975bc17?w=600&q=80&auto=format&fit=crop" alt="Robotics Competition" loading="lazy" />
+        <div class="ev-card-thumb-overlay"></div>
+        <div class="ev-card-thumb-icon">
+          <i class="fa-solid fa-robot"></i>
+        </div>
+        <span class="ev-tag competition">Competition</span>
+      </div>
+      <div class="ev-card-body">
+        <div class="ev-card-date">
+          <i class="fa-solid fa-calendar"></i>
+          Feb 22, 2040 · Inter-School
+        </div>
+        <div class="ev-card-title">RoboWars 2040 — Regional Robotics Championship</div>
+        <div class="ev-card-desc">Our Robotics Club's "Bot-X" autonomous drone navigated all obstacle rounds to win the Regional Championship, qualifying for the State finals next quarter.</div>
+        <div class="ev-card-footer">
+          <div class="ev-card-participants">
+            <i class="fa-solid fa-users"></i>
+            24 Schools · Regional Final
+          </div>
+          <a href="#" class="ev-card-link">See Highlights <i class="fa-solid fa-chevron-right"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ARYAN KAPOOR -->
+    <div class="ev-card" data-category="achievement">
+      <div class="ev-card-thumb" style="background:linear-gradient(135deg,#1a0d35,#5c42e044);">
+        <img src="https://images.unsplash.com/photo-1593642632559-0c6d3fc62b89?w=600&q=80&auto=format&fit=crop" alt="Student coding award" loading="lazy" />
+        <div class="ev-card-thumb-overlay"></div>
+        <div class="ev-card-thumb-icon">
+          <i class="fa-solid fa-atom"></i>
+        </div>
+        <span class="ev-tag achievement">Achievement</span>
+      </div>
+      <div class="ev-card-body">
+        <div class="ev-card-date">
+          <i class="fa-solid fa-calendar"></i>
+          Jan 30, 2040 · Global Recognition
+        </div>
+        <div class="ev-card-title">Aryan Kapoor Ranks Top 50 — Global AI Youth Summit</div>
+        <div class="ev-card-desc">Grade 11 student Aryan Kapoor was selected among the Top 50 globally at the AI Youth Summit for his research paper on "Ethical Bias Detection in Language Models."</div>
+        <div class="ev-card-footer">
+          <div class="ev-card-participants">
+            <i class="fa-solid fa-location-dot"></i>
+            Top 50 Globally · 120 Countries
+          </div>
+          <a href="#" class="ev-card-link">Full Story <i class="fa-solid fa-chevron-right"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <!-- HECKER -->
+    <div class="ev-card" data-category="hackathon">
+      <div class="ev-card-thumb" style="background:linear-gradient(135deg,#0d1a35,#3a42e044);">
+        <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=600&q=80&auto=format&fit=crop" alt="IntraSchool Hackathon" loading="lazy" />
+        <div class="ev-card-thumb-overlay"></div>
+        <div class="ev-card-thumb-icon">
+          <i class="fa-solid fa-layer-group"></i>
+        </div>
+        <span class="ev-tag hackathon">Hackathon</span>
+      </div>
+      <div class="ev-card-body">
+        <div class="ev-card-date">
+          <i class="fa-solid fa-calendar"></i>
+          Coming Up — May 10, 2040
+        </div>
+        <div class="ev-card-title">InnovatEd Intra-School Hackathon — Season 4</div>
+        <div class="ev-card-desc">Our flagship internal hackathon returns! This season's theme: <strong>Smart Health &amp; Wellbeing</strong>. Open to Grades 8–12. Register your team of 3 before May 5.</div>
+        <div class="ev-card-footer">
+          <div class="ev-card-participants">
+            <i class="fa-solid fa-users"></i>
+            Registration Open · Grades 8–12
+          </div>
+          <a href="#" class="ev-card-link">Register Now <i class="fa-solid fa-chevron-right"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <!-- IMO.... its a lil more hard so props ig? still not oh my god tho -->
+    <div class="ev-card" data-category="competition">
+      <div class="ev-card-thumb">
+        <img src="https://images.pexels.com/photos/33984195/pexels-photo-33984195.jpeg" alt="Math Olympiad" loading="lazy" />
+        <div class="ev-card-thumb-overlay"></div>
+        <div class="ev-card-thumb-icon">
+          <i class="fa-solid fa-square-root-variable"></i>
+        </div>
+        <span class="ev-tag competition">Competition</span>
+      </div>
+      <div class="ev-card-body">
+        <div class="ev-card-date">
+          <i class="fa-solid fa-calendar"></i>
+          March 28, 2040 · State Level
+        </div>
+        <div class="ev-card-title">State Mathematics Olympiad — Silver &amp; Bronze</div>
+        <div class="ev-card-desc">Grade 10 students Meera Joshi (Silver) and Karan Batra (Bronze) represented our school brilliantly at the State Maths Olympiad, with both now selected for the National round.</div>
+        <div class="ev-card-footer">
+          <div class="ev-card-participants">
+            <i class="fa-solid fa-location-dot"></i>
+            State Finals · National Qualified
+          </div>
+          <a href="#" class="ev-card-link">Details <i class="fa-solid fa-chevron-right"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <!-- runrunrun - goated song -->
+    <div class="ev-card" data-category="sports">
+      <div class="ev-card-thumb">
+        <img src="https://topfloorsportsinfra.com/wp-content/uploads/2024/05/athletics-tracks-which-is-right-for-you.png" alt="Inter-School Athletics" loading="lazy" />
+        <div class="ev-card-thumb-overlay"></div>
+        <div class="ev-card-thumb-icon">
+          <i class="fa-solid fa-trophy"></i>
+        </div>
+        <span class="ev-tag sports">Sports</span>
+      </div>
+      <div class="ev-card-body">
+        <div class="ev-card-date">
+          <i class="fa-solid fa-calendar"></i>
+          March 14–16, 2040 · District Level
+        </div>
+        <div class="ev-card-title">District Athletics Championship — 5 Golds for Smart School</div>
+        <div class="ev-card-desc">Our track and field squad dominated the District Athletics Championship, winning gold in the 100m, 400m relay, long jump, shot put and javelin. <strong>Kabir Rao (Gr. 11)</strong> broke the district 400m record by 0.4 seconds, earning a wildcard to the State Games in July.</div>
+        <div class="ev-card-footer">
+          <div class="ev-card-participants">
+            <i class="fa-solid fa-users"></i>
+            18 Schools · 5 Gold Medals
+          </div>
+          <a href="#" class="ev-card-link">Read Full Story <i class="fa-solid fa-chevron-right"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <!-- future politician /mun  -->
+    <div class="ev-card" data-category="debate">
+      <div class="ev-card-thumb" style="background:linear-gradient(135deg,#1a0d2e,#6a3ea144);">
+        <img src="https://media.istockphoto.com/id/1141263966/video/confident-junior-high-students-talking-in-debate-class.jpg?s=640x640&k=20&c=3_2GVtuedvns0P4w7LsE2qRq7xwzwjqmKd1HS0mD_d4=" alt="National Debate Championship" loading="lazy" />
+        <div class="ev-card-thumb-overlay"></div>
+        <div class="ev-card-thumb-icon">
+          <i class="fa-solid fa-microphone-lines"></i>
+        </div>
+        <span class="ev-tag debate">Debate</span>
+      </div>
+      <div class="ev-card-body">
+        <div class="ev-card-date">
+          <i class="fa-solid fa-calendar"></i>
+          April 5, 2040 · National Level
+        </div>
+        <div class="ev-card-title">National Schools Debate League — Runners-Up 2040</div>
+        <div class="ev-card-desc">The Smart School Debate Society reached the national final of the NSDL for the second year running, arguing the motion <em>"AI governance must precede AI adoption."</em> <strong>Anika Sharma (Gr. 12)</strong> was awarded Best Speaker of the tournament — the youngest recipient in the league's history.</div>
+        <div class="ev-card-footer">
+          <div class="ev-card-participants">
+            <i class="fa-solid fa-location-dot"></i>
+            National Final · Best Speaker Award
+          </div>
+          <a href="#" class="ev-card-link">Read Full Story <i class="fa-solid fa-chevron-right"></i></a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- CTA strip    WHY IS CTA SO SATISFYING TO SAYYY  -->
+  <div class="events-cta reveal reveal-delay-4">
+    <div class="events-cta-left">
+      <div class="ev-cta-label">Never miss an update</div>
+      <h3>Subscribe to our School<br>News &amp; Events Newsletter</h3>
+    </div>
+    <div class="events-cta-right">
+      <a href="#" class="btn-teal-outline"><i class="fa-solid fa-calendar-days"></i> View Full Calendar</a>
+      <a href="#" class="btn-primary">Subscribe to Newsletter</a>
+    </div>
+  </div>
+</section>
+
+<!-- 1ARIA-->
+<div id="vt-overlay">
+  <div class="vt-card">
+
+    <div class="vt-header">
+      <div class="vt-avatar"><img src="https://ik.imagekit.io/ky5pz0iof/Blue_and_Gold_Traditional_Education_Logo-removebg-preview.png" alt="ARIA" style="width:100%;height:100%;object-fit:cover;border-radius:50%;display:block;"></div>
+      <div class="vt-header-info">
+        <div class="vt-name">ARIA — AI Guide</div>
+        <div class="vt-status">
+          <span class="vt-status-dot"></span>
+          Virtual Tour Active
+        </div>
+      </div>
+      <div class="vt-controls">
+        <button class="vt-ctrl-btn" id="vt-pause-btn" onclick="vtTogglePause()" title="Pause"><i class="fa-solid fa-pause"></i></button>
+        <button class="vt-ctrl-btn" onclick="vtClose()" title="End Tour"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+    </div>
+
+    <div class="vt-dots" id="vt-dots"></div>
+
+    <div class="vt-body">
+      <div class="vt-section-tag" id="vt-tag">
+        <span class="vt-tag-pip"></span>
+        <span id="vt-tag-text">Welcome</span>
+      </div>
+      <div class="vt-message" id="vt-message"><span class="vt-cursor"></span></div>
+      <div class="vt-fact" id="vt-fact"></div>
+    </div>
+
+    <div class="vt-footer">
+      <span class="vt-step-label" id="vt-step-label">1 / 9</span>
+      <button class="vt-skip-btn" onclick="vtSkipStep()">skip</button>
+      <button class="vt-next-btn" id="vt-next-btn" onclick="vtNext()" disabled>
+        Next <i class="fa-solid fa-chevron-right"></i>
+      </button>
+    </div>
+
+  </div>
+</div>
+
+<!-- FOOTERNOTAIISTG -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:4px;">
+        <div class="logo-icon"><img src="https://ik.imagekit.io/ky5pz0iof/Blue_and_Gold_Traditional_Education_Logo-removebg-preview.png" alt="Logo" width="20" height="20" style="display:block;object-fit:contain;" /></div>
+        <div>
+          <div class="footer-brand-name">SYNAPSE</div>
+          <div class="footer-brand-sub">Where Learning Meets the Future</div>
+        </div>
+      </div>
+      <p class="footer-desc">Preparing the next generation of innovators, critical thinkers, and compassionate citizens through technology and creativity.</p>
+      <div class="footer-socials">
+        <a class="social-btn" href="#"><i class="fa-brands fa-facebook-f"></i></a>
+        <a class="social-btn" href="#"><i class="fa-brands fa-x-twitter"></i></a>
+        <a class="social-btn" href="#"><i class="fa-brands fa-instagram"></i></a>
+        <a class="social-btn" href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+        <a class="social-btn" href="#"><i class="fa-brands fa-youtube"></i></a>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <div class="footer-col-title">Quick Links</div>
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#how">How It Works</a></li>
+        <li><a href="#features">Facilities</a></li>
+        <li><a href="#">Contact Us</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <div class="footer-col-title">Explore</div>
+      <ul>
+        <li><a href="#">Academics</a></li>
+        <li><a href="#">Admission</a></li>
+        <li><a href="#">News & Events</a></li>
+        <li><a href="#">Blogs</a></li>
+        <li><a href="#">Careers</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <div class="footer-col-title">Contact Us</div>
+      <div class="footer-contact-item">
+        <i class="fa-solid fa-location-dot"></i>
+        <span>123 Future Road, Smart City,<br>Education State, 2040</span>
+      </div>
+      <div class="footer-contact-item">
+        <i class="fa-solid fa-phone"></i>
+        <span>+91 12345 67890</span>
+      </div>
+      <div class="footer-contact-item">
+        <i class="fa-solid fa-envelope"></i>
+        <span>info@smartschool2040.edu</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <span>© 2040 Synapse. All rights reserved.</span>
+    <span>Privacy Policy · Terms of Use</span>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
